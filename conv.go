@@ -242,13 +242,13 @@ func String(val any) (string, error) {
 	case int32:
 		return strconv.FormatInt(int64(ret), 10), nil
 	case uint:
-		return strconv.FormatInt(int64(ret), 10), nil
+		return strconv.FormatUint(uint64(ret), 10), nil
 	case uint8:
-		return strconv.FormatInt(int64(ret), 10), nil
+		return strconv.FormatUint(uint64(ret), 10), nil
 	case uint32:
-		return strconv.FormatInt(int64(ret), 10), nil
+		return strconv.FormatUint(uint64(ret), 10), nil
 	case uint64:
-		return strconv.FormatInt(int64(ret), 10), nil
+		return strconv.FormatUint(ret, 10), nil
 	case float32:
 		return strconv.FormatFloat(float64(ret), 'f', -1, 32), nil
 	case float64:
@@ -294,19 +294,53 @@ func Bytes(val any) ([]byte, error) {
 	case int32:
 		return []byte(strconv.FormatInt(int64(ret), 10)), nil
 	case uint:
-		return []byte(strconv.FormatInt(int64(ret), 10)), nil
+		return []byte(strconv.FormatUint(uint64(ret), 10)), nil
 	case uint8:
-		return []byte(strconv.FormatInt(int64(ret), 10)), nil
+		return []byte(strconv.FormatUint(uint64(ret), 10)), nil
 	case uint32:
-		return []byte(strconv.FormatInt(int64(ret), 10)), nil
+		return []byte(strconv.FormatUint(uint64(ret), 10)), nil
 	case uint64:
-		return []byte(strconv.FormatInt(int64(ret), 10)), nil
+		return []byte(strconv.FormatUint(ret, 10)), nil
 	case float32:
 		return []byte(strconv.FormatFloat(float64(ret), 'f', 5, 32)), nil
 	case float64:
 		return []byte(strconv.FormatFloat(ret, 'f', 5, 64)), nil
 	case bool:
 		return []byte(strconv.FormatBool(ret)), nil
+	default:
+		return nil, typeError(ret, "[]byte")
+	}
+}
+
+// Append 将 val 转换为 []byte 写入 bs 后返回
+func Append(bs []byte, val any) ([]byte, error) {
+	switch ret := val.(type) {
+	case []byte:
+		return append(bs, ret...), nil
+	case string:
+		return append(bs, []byte(ret)...), nil
+	case int64:
+		return strconv.AppendInt(bs, ret, 10), nil
+	case int:
+		return strconv.AppendInt(bs, int64(ret), 10), nil
+	case int8:
+		return strconv.AppendInt(bs, int64(ret), 10), nil
+	case int32:
+		return strconv.AppendInt(bs, int64(ret), 10), nil
+	case uint:
+		return strconv.AppendUint(bs, uint64(ret), 10), nil
+	case uint8:
+		return strconv.AppendUint(bs, uint64(ret), 10), nil
+	case uint32:
+		return strconv.AppendUint(bs, uint64(ret), 10), nil
+	case uint64:
+		return strconv.AppendUint(bs, ret, 10), nil
+	case float32:
+		return strconv.AppendFloat(bs, float64(ret), 'f', 5, 32), nil
+	case float64:
+		return strconv.AppendFloat(bs, ret, 'f', 5, 64), nil
+	case bool:
+		return strconv.AppendBool(bs, ret), nil
 	default:
 		return nil, typeError(ret, "[]byte")
 	}

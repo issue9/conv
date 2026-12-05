@@ -19,7 +19,7 @@ conv.SliceOf[int]([]string{"1", "2", "3"}) // 返回 []int{1, 2, 3}
 安装
 ----
 
-```shell
+```bash
 go get github.com/issue9/conv
 ```
 

@@ -359,6 +359,39 @@ func TestBytes(t *testing.T) {
 	fn(0, []byte{48})
 }
 
+func TestAppend(t *testing.T) {
+	a := assert.New(t, false)
+
+	fn := func(val any, result []byte) {
+		a.TB().Helper()
+		ret, err := Append(nil, val)
+		a.Nil(err).Equal(ret, result)
+	}
+
+	fn([]byte("123"), []byte("123"))
+	fn("123", []byte("123"))
+	fn(int64(-123), []byte("-123"))
+	fn(-123, []byte("-123"))
+	fn(int8(-12), []byte("-12"))
+	fn(int32(-123), []byte("-123"))
+	fn(uint(123), []byte("123"))
+	fn(uint8(12), []byte("12"))
+	fn(uint32(123), []byte("123"))
+	fn(uint64(123), []byte("123"))
+	fn(float32(1.2), []byte("1.20000"))
+	fn(1.2, []byte("1.20000"))
+	fn(true, []byte("true"))
+	fn(false, []byte("false"))
+
+	// 追加到已有内容之后
+	ret, err := Append([]byte("prefix-"), 123)
+	a.Nil(err).Equal(ret, []byte("prefix-123"))
+
+	// 不可解析
+	ret, err = Append([]byte("abc"), []int{1})
+	a.Error(err).Nil(ret)
+}
+
 func TestSlice(t *testing.T) {
 	a := assert.New(t, false)
 
